@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BriefReady — Team RHYTHM · CodeOfDuty Hackathon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <div class="arc-bg" aria-hidden="true">
+    <div class="arc-glow"></div>
+    <div class="arc-horizon"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand-line">
+      <h1 class="brand-heading">BriefReady</h1>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-meta">Team RHYTHM</span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-meta brand-event">CodeOfDuty Hackathon</span>
+    </div>
+    <p class="tagline">Evidence-backed project briefs without turning guesses into facts.</p>
+  </header>
+
+  <main class="container">
+    <section id="inputSection" class="surface input-section">
+      <div class="input-header">
+        <div>
+          <label for="clientMessage" class="section-title">Paste a client message</label>
+          <p class="subtext">WhatsApp, email, or DM — English or Hinglish.</p>
+        </div>
+        <div class="preset-group">
+          <span class="label-muted">Presets</span>
+          <button type="button" class="btn-ghost" data-preset="clothing">Clothing Site</button>
+          <button type="button" class="btn-ghost" data-preset="ecommerce">Vague E-commerce</button>
+          <button type="button" class="btn-ghost" data-preset="hinglish">Hinglish Brief</button>
+        </div>
+      </div>
+
+      <textarea id="clientMessage" rows="5" maxlength="6000"
+        placeholder="Paste a messy client request here..."></textarea>
+
+      <div class="input-footer">
+        <span id="charCount" class="label-muted">0 / 6,000 characters</span>
+        <div class="btn-group">
+          <button type="button" id="backToResultsBtn" class="btn-outline hidden">Back to Results</button>
+          <button type="button" id="analyzeBtn" class="btn-primary">Analyze Request</button>
+        </div>
+      </div>
+      <div id="statusBanner" class="banner hidden" role="alert"></div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <div id="noRequestBox" class="surface no-request-box hidden">
+        <div class="no-request-head">
+          <div>
+            <h2 class="block-title">No project request found</h2>
+            <p class="subtext">This message doesn't appear to contain any stated project deliverables, features, or
+              scope details.</p>
+          </div>
+          <button type="button" id="noRequestEditBtn" class="btn-primary btn-sm">Paste a project request</button>
+        </div>
+        <pre id="noRequestOriginal" class="original-text"></pre>
+      </div>
+
+      <div id="workspaceSplit" class="workspace-bento">
+        <div id="collapsedBar" class="surface collapsed-bar bento-orig">
+          <div class="collapsed-top">
+            <span class="tag-navy">Original client message</span>
+          </div>
+          <pre id="originalPanel" class="original-inline"></pre>
+          <div class="orig-footer">
+            <button type="button" id="editRequestBtn" class="btn-new-request">+ New request</button>
+          </div>
+        </div>
+
+        <article class="surface output-card bento-brief">
+          <div class="output-head">
+            <div>
+              <h2 class="block-title">Project Brief</h2>
+              <p class="subtext">Verified, included items only.</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" id="syncBriefBtn" class="btn-ghost btn-sm hidden" data-sync="brief">Sync</button>
+              <button type="button" id="expandBriefBtn" class="btn-ghost btn-sm">Expand</button>
+              <button type="button" class="btn-outline btn-sm" data-copy="briefOutput">Copy</button>
+            </div>
+          </div>
+          <textarea id="briefOutput" class="doc-editor" spellcheck="false"></textarea>
+        </article>
+
+        <article class="surface output-card bento-checklist">
+          <div class="output-head">
+            <div>
+              <h2 class="block-title">Deliverables Checklist <span id="checklistCount" class="count-chip">0 / 0</span>
+              </h2>
+              <p class="subtext">Check off confirmed deliverables.</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" id="copyChecklistBtn" class="btn-outline btn-sm">Copy</button>
+            </div>
+          </div>
+          <div id="checklistContainer" class="checklist-list"></div>
+          <div class="checklist-add-row">
+            <input type="text" id="newCheckInput" class="inline-input" placeholder="Add a deliverable or dependency..."
+              maxlength="180" />
+            <button type="button" id="addCheckBtn" class="btn-outline btn-sm">Add</button>
+          </div>
+        </article>
+
+        <div class="bento-findings">
+          <div id="contradictionsBox" class="contradictions-banner hidden">
+            <div class="contradictions-title">Contradictions detected in client message</div>
+            <div id="contradictionsList" class="contradictions-list"></div>
+          </div>
+
+          <div class="control-bar">
+            <div id="statusFilterBar" class="status-tabs" role="tablist" aria-label="Filter by status"></div>
+            <div class="control-right">
+              <span id="sampleModeBadge" class="sample-readout hidden">Offline Sample Data</span>
+              <span id="quoteReadiness" class="readiness-pill hidden"></span>
+              <span id="verifiedSummary" class="verified-readout hidden"></span>
+              <label class="select-wrap" aria-label="Filter by category">
+                <select id="categorySelect" class="cat-select"></select>
+              </label>
+              <button type="button" id="exportMdBtn" class="btn-outline btn-sm">Export .md</button>
+            </div>
+          </div>
+
+          <section class="findings-section">
+            <div class="row-between section-bar">
+              <h2 class="block-title">Findings <span class="hint-inline">Click any card to flip for quote &amp;
+                  actions</span></h2>
+              <span id="findingsCount" class="label-muted"></span>
+            </div>
+            <div id="findingsGrid" class="findings-grid"></div>
+          </section>
+        </div>
+
+        <article class="surface output-card bento-questions">
+          <div class="output-head">
+            <div>
+              <h2 class="block-title">Client Follow-Up</h2>
+              <p class="subtext">Ready to send on WhatsApp or email.</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" id="syncQuestionsBtn" class="btn-ghost btn-sm hidden"
+                data-sync="questions">Sync</button>
+              <button type="button" class="btn-outline btn-sm" data-copy="questionsOutput">Copy</button>
+            </div>
+          </div>
+          <textarea id="questionsOutput" class="doc-editor" spellcheck="false"></textarea>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Stateless (no database) · Text is processed via Gemini API — avoid pasting sensitive client PII.</span>
+    <span>Human review required before sending any brief or follow-up to a client.</span>
+  </footer>
+
+  <div id="briefModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle">
+    <div class="surface modal-card">
+      <div class="output-head">
+        <div>
+          <h2 id="briefModalTitle" class="block-title">Project Brief</h2>
+          <p class="subtext">Full view — edits sync live with your workspace brief.</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="modalCopyBriefBtn" class="btn-outline btn-sm">Copy</button>
+          <button type="button" id="closeBriefModalBtn" class="btn-primary btn-sm">Done</button>
+        </div>
+      </div>
+      <textarea id="briefModalEditor" class="doc-editor modal-editor" spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="surface modal-card modal-card-sm">
+      <div class="output-head">
+        <div>
+          <h2 id="editModalTitle" class="block-title">Edit Finding Reading</h2>
+          <p id="editModalMeta" class="subtext"></p>
+        </div>
+        <button type="button" id="cancelEditModalBtn" class="btn-ghost btn-sm">Cancel</button>
+      </div>
+      <textarea id="editModalInput" class="doc-editor modal-input-sm" rows="4" spellcheck="true"></textarea>
+      <div class="row-between">
+        <span class="label-muted">Your edit updates the card, brief, and checklist immediately.</span>
+        <button type="button" id="saveEditModalBtn" class="btn-primary btn-sm">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
