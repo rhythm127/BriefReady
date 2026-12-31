@@ -2,7 +2,7 @@
 
 **Team:** RHYTHM (Solo Participant: Rhythm Saini)  
 **Event:** CodeOfDuty Hackathon — Round 2 (The Build)  
-**Live Demo:** `[Add Live Render URL after deploy]` *(No login required)*
+**Live Demo:** https://briefready-rhythm.onrender.com/ *(No login required)*
 
 BriefReady turns one pasted, vague client project request (WhatsApp, email, or DM) into a structured, editable **Project Brief**, an interactive **Deliverables Checklist**, and prioritized **Client Follow-Up Questions** — strictly separating confirmed requirements from unclear wording and missing decisions without turning guesses into facts.
 
